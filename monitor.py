@@ -39,6 +39,14 @@ INFO_URL = "https://api.hyperliquid.xyz/info"
 # 快照文件路径（运行目录下）
 SNAPSHOT_FILE = "snapshot.json"
 
+# 稳定币列表：这些币种的现货余额会因资金费/手续费结算频繁微调，
+# 不属于交易信号，忽略其现货余额变化（但永续持仓仍正常监控）。
+STABLECOINS = {"USDC", "USDT", "USDE", "DAI", "FRAX", "PYUSD", "FDUSD", "TUSD", "USDX"}
+
+# 现货余额变化的最小阈值（美元等值）：变化幅度低于该值视为噪音，不推送。
+# 注意：现货 coin 的 total 是数量，这里用 entryNtl 或粗略判断。
+SPOT_CHANGE_MIN_USD = 1.0
+
 # ---------------------------------------------------------------------------
 # Hyperliquid API 封装
 # ---------------------------------------------------------------------------
@@ -185,6 +193,9 @@ def compare(old: dict, new: dict) -> list:
 
     all_spots = set(old_spots) | set(new_spots)
     for coin in sorted(all_spots):
+        # 稳定币余额变化非交易信号，直接跳过
+        if coin in STABLECOINS:
+            continue
         o = old_spots.get(coin)
         n = new_spots.get(coin)
         if o is None and n is not None:
@@ -193,6 +204,12 @@ def compare(old: dict, new: dict) -> list:
             events.append(f"现货清仓 {coin} 数量:{o['total']:.4g}")
         elif o is not None and n is not None and o["total"] != n["total"]:
             delta = n["total"] - o["total"]
+            # 用美元等值变化过滤尘埃噪音（entryNtl 为持仓美元成本口径，近似）
+            o_usd = abs(o.get("entryNtl", 0) or 0)
+            n_usd = abs(n.get("entryNtl", 0) or 0)
+            usd_delta = n_usd - o_usd
+            if abs(usd_delta) < SPOT_CHANGE_MIN_USD:
+                continue
             action = "买入" if delta > 0 else "卖出"
             events.append(f"现货{action} {coin} 数量:{o['total']:.4g}->{n['total']:.4g} (Δ{delta:+.4g})")
 
