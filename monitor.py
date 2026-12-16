@@ -353,9 +353,7 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
     })
 
     for label, addr in ADDRESSES.items():
-        # 只展示本次有变化的地址的持仓（无变化的地址不重复刷屏）
-        if label not in events_by_addr:
-            continue
+        # 三个地址全部展示，空仓的也展示（空仓是一种信号）
         state = current_states.get(addr)
         if not state:
             continue
