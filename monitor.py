@@ -102,8 +102,20 @@ def get_perp_positions(user: str, dex: str = "") -> dict:
             "positionValue": float(pos.get("positionValue", "0") or 0),
             "unrealizedPnl": float(pos.get("unrealizedPnl", "0") or 0),
             "liquidationPx": float(pos.get("liquidationPx", "0") or 0),
+            "leverage": _get_leverage(pos),
         }
     return result
+
+
+def _get_leverage(pos: dict) -> float:
+    """从 position 里提取杠杆倍数（leverage.value）。"""
+    lev = pos.get("leverage")
+    if isinstance(lev, dict):
+        try:
+            return float(lev.get("value", 0) or 0)
+        except (TypeError, ValueError):
+            return 0.0
+    return 0.0
 
 
 def get_spot_balances(user: str) -> dict:
@@ -297,14 +309,29 @@ def _fmt_pnl(pnl: float) -> str:
 
 
 def _position_line(coin: str, pos: dict) -> str:
-    """渲染一行永续持仓：方向标签 + 持仓量 + 浮动盈亏。"""
+    """渲染一行永续持仓：方向 + 币种 + 持仓量 + 浮盈亏 + 均价 + 强平价 + 杠杆。"""
     szi = pos.get("szi", 0)
     pnl = pos.get("unrealizedPnl", 0)
+    entry_px = pos.get("entryPx", 0)
+    liq_px = pos.get("liquidationPx", 0)
+    lev = pos.get("leverage", 0)
+
     direction = "多" if szi > 0 else "空"
     color = "red" if szi > 0 else "green"
     tag = f"<font color={color}>{direction}</font>"
     qty = f"{abs(szi):,.4g}"
-    return f"{tag} **{coin}** 持仓量 {qty}  浮盈亏 {_fmt_pnl(pnl)}"
+
+    # 第一行：方向 + 币种 + 持仓量 + 浮盈亏
+    line1 = f"{tag} **{coin}**　持仓量 {qty}　浮盈亏 {_fmt_pnl(pnl)}"
+
+    # 第二行：开仓均价 / 强平价 / 杠杆
+    lev_str = f"{lev:g}x" if lev > 0 else "-"
+    line2 = (
+        f"　　<font color=grey>开仓价 {entry_px:,.4g} · "
+        f"强平价 {liq_px:,.4g} · 杠杆 {lev_str}</font>"
+    )
+
+    return line1 + "\n" + line2
 
 
 def _spot_line(coin: str, bal: dict) -> str:
