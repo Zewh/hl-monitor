@@ -1,0 +1,110 @@
+{
+  "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9": {
+    "perps": {
+      "xyz:NVDA": {
+        "szi": -1004.651,
+        "entryPx": 210.0,
+        "positionValue": 121713.46865,
+        "unrealizedPnl": 89264.04953,
+        "liquidationPx": 529.9013980008
+      },
+      "xyz:CRWV": {
+        "szi": -3000.0,
+        "entryPx": 50.5418,
+        "positionValue": 127179.0,
+        "unrealizedPnl": 24446.63253,
+        "liquidationPx": 88.158344193
+      },
+      "xyz:SPCX": {
+        "szi": -2000.0,
+        "entryPx": 140.8769,
+        "positionValue": 300540.0,
+        "unrealizedPnl": -18786.1143,
+        "liquidationPx": 208.7897663468
+      },
+      "xyz:BE": {
+        "szi": -300.0,
+        "entryPx": 227.0533,
+        "positionValue": 54873.0,
+        "unrealizedPnl": 13243.0,
+        "liquidationPx": 324.814337746
+      },
+      "xyz:AAOI": {
+        "szi": -2000.0,
+        "entryPx": 44.12,
+        "positionValue": 65370.0,
+        "unrealizedPnl": 22870.0,
+        "liquidationPx": 82.241483529
+      },
+      "xyz:ANT": {
+        "szi": 1.0,
+        "entryPx": 84.994,
+        "positionValue": 133.7,
+        "unrealizedPnl": 48.706,
+        "liquidationPx": 44.0137347368
+      },
+      "io:OAI": {
+        "szi": -104.122,
+        "entryPx": 1347.711,
+        "positionValue": 146739.1346,
+        "unrealizedPnl": -6412.7197,
+        "liquidationPx": 5140.5231885998
+      }
+    },
+    "spots": {
+      "USDC": {
+        "total": 868942.1191364999,
+        "entryNtl": 0.0
+      },
+      "UPUMP": {
+        "total": 0.756115,
+        "entryNtl": 0.00293952
+      }
+    }
+  },
+  "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1": {
+    "perps": {},
+    "spots": {
+      "USDC": {
+        "total": 203891.48813585,
+        "entryNtl": 0.0
+      },
+      "HYPE": {
+        "total": 1557.33309062,
+        "entryNtl": 0.0
+      },
+      "LICKO": {
+        "total": 1060.8035811,
+        "entryNtl": 0.00636482
+      }
+    }
+  },
+  "0x5db22b067c3ec6a8435ec37555abeab44cd58a21": {
+    "perps": {
+      "HYPE": {
+        "szi": -1601.0,
+        "entryPx": 64.1668,
+        "positionValue": 101602.662,
+        "unrealizedPnl": 1128.41031,
+        "liquidationPx": 662.0531110431
+      },
+      "xyz:SPCX": {
+        "szi": -1800.0,
+        "entryPx": 136.028,
+        "positionValue": 270486.0,
+        "unrealizedPnl": -25635.5189,
+        "liquidationPx": 695.669234265
+      }
+    },
+    "spots": {
+      "USDC": {
+        "total": 1018068.64831903,
+        "entryNtl": 0.0
+      },
+      "HYPE": {
+        "total": 0.91582949,
+        "entryNtl": 55.32391775
+      }
+    }
+  }
+}
