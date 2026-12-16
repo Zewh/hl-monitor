@@ -12,12 +12,16 @@ Hyperliquid 三地址开平仓监控（飞书推送）
   - 无变化 -> 静默，不产生任何 commit
 """
 
+import datetime
 import json
 import os
 import sys
 import time
 import urllib.request
 import urllib.error
+
+# 北京时间时区（UTC+8），GitHub Actions 默认 UTC，这里显式用北京时区显示时间
+TZ_CN = datetime.timezone(datetime.timedelta(hours=8))
 
 # ---------------------------------------------------------------------------
 # 配置
@@ -46,6 +50,9 @@ STABLECOINS = {"USDC", "USDT", "USDE", "DAI", "FRAX", "PYUSD", "FDUSD", "TUSD", 
 # 现货余额变化的最小阈值（美元等值）：变化幅度低于该值视为噪音，不推送。
 # 注意：现货 coin 的 total 是数量，这里用 entryNtl 或粗略判断。
 SPOT_CHANGE_MIN_USD = 1.0
+
+# 永续持仓量（szi）变化的最小阈值：变化幅度低于该值视为浮点抖动/数据噪音，不判定为加/减仓。
+PERP_CHANGE_MIN_SZI = 1e-6
 
 # ---------------------------------------------------------------------------
 # Hyperliquid API 封装
@@ -129,6 +136,10 @@ def get_spot_balances(user: str) -> dict:
         coin = bal.get("coin")
         if not coin:
             continue
+        # 稳定币（USDC 等）余额会因资金费/手续费结算频繁微调，
+        # 不属于持仓信号，且会导致 snapshot 每次变化产生空 commit，故直接剔除不记录。
+        if coin in STABLECOINS:
+            continue
         total = float(bal.get("total", "0") or 0)
         # 过滤掉尘埃余额（< 0.01 的忽略，避免噪音）
         if abs(total) < 0.01:
@@ -205,7 +216,7 @@ def compare(old: dict, new: dict) -> list:
                     "direction": "多" if n_szi > 0 else "空",
                     "text": f"{coin} {'多' if o_szi > 0 else '空'}→{'多' if n_szi > 0 else '空'} {o_szi:.4g}→{n_szi:.4g}",
                 })
-            elif n_dir != 0 and abs(n_szi) != abs(o_szi):
+            elif n_dir != 0 and abs(n_szi - o_szi) >= PERP_CHANGE_MIN_SZI:
                 if abs(n_szi) > abs(o_szi):
                     events.append({
                         "kind": "加仓",
@@ -360,7 +371,7 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
     events_by_addr: { 地址标签: [事件dict, ...] }
     current_states: { 地址: {"perps": {...}, "spots": {...}} }
     """
-    now = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+    now = datetime.datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S")
 
     total = sum(len(v) for v in events_by_addr.values())
 
@@ -462,7 +473,9 @@ def send_feishu(card: dict) -> None:
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
-        resp.read()
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("code") != 0:
+        raise RuntimeError(f"飞书返回错误 code={data.get('code')}: {data.get('msg', '')}")
 
 
 # ---------------------------------------------------------------------------
