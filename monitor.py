@@ -340,6 +340,18 @@ def _spot_line(coin: str, bal: dict) -> str:
     return f"▪ **{coin}** 数量 {total:,.4g}"
 
 
+def _addr_title(label: str) -> dict:
+    """生成地址标题 div 元素（大字、醒目）。"""
+    return {
+        "tag": "div",
+        "text": {
+            "tag": "plain_text",
+            "content": label,
+            "text_size": "heading",
+        },
+    }
+
+
 def build_card(events_by_addr: dict, current_states: dict) -> dict:
     """组装飞书卡片消息体（JSON 1.0 结构）。
 
@@ -362,10 +374,7 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
     for label, evts in events_by_addr.items():
         if not evts:
             continue
-        elements.append({
-            "tag": "div",
-            "text": {"tag": "lark_md", "content": f"**{label}**"},
-        })
+        elements.append(_addr_title(label))
         for ev in evts:
             elements.append({
                 "tag": "div",
@@ -388,10 +397,7 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
         perps = state.get("perps", {})
         spots = state.get("spots", {})
 
-        elements.append({
-            "tag": "div",
-            "text": {"tag": "lark_md", "content": f"**{label}**"},
-        })
+        elements.append(_addr_title(label))
 
         # 永续持仓
         if perps:
