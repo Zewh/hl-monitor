@@ -287,36 +287,108 @@ def _event_line(ev: dict) -> str:
     return f"{tag_md}  {text}"
 
 
-def build_card(events_by_addr: dict) -> dict:
-    """根据结构化事件组装飞书卡片消息体（JSON 1.0 结构）。
+def _fmt_pnl(pnl: float) -> str:
+    """格式化浮动盈亏，带正负号和颜色。"""
+    if pnl > 0:
+        return f"<font color=red>+${pnl:,.2f}</font>"
+    if pnl < 0:
+        return f"<font color=green>-${abs(pnl):,.2f}</font>"
+    return "$0.00"
+
+
+def _position_line(coin: str, pos: dict) -> str:
+    """渲染一行永续持仓：方向标签 + 持仓量 + 浮动盈亏。"""
+    szi = pos.get("szi", 0)
+    pnl = pos.get("unrealizedPnl", 0)
+    direction = "多" if szi > 0 else "空"
+    color = "red" if szi > 0 else "green"
+    tag = f"<font color={color}>{direction}</font>"
+    qty = f"{abs(szi):,.4g}"
+    return f"{tag} **{coin}** 持仓量 {qty}  浮盈亏 {_fmt_pnl(pnl)}"
+
+
+def _spot_line(coin: str, bal: dict) -> str:
+    """渲染一行现货持仓：数量。"""
+    total = bal.get("total", 0)
+    return f"▪ **{coin}** 数量 {total:,.4g}"
+
+
+def build_card(events_by_addr: dict, current_states: dict) -> dict:
+    """组装飞书卡片消息体（JSON 1.0 结构）。
+
+    结构：顶部为本次变化，下方为该地址当前全量持仓（永续 + 现货）。
 
     events_by_addr: { 地址标签: [事件dict, ...] }
+    current_states: { 地址: {"perps": {...}, "spots": {...}} }
     """
     now = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
 
-    # 统计总数
     total = sum(len(v) for v in events_by_addr.values())
 
     elements = []
 
-    # 每个地址一个分组
+    # --- 第一部分：本次变化 ---
+    elements.append({
+        "tag": "div",
+        "text": {"tag": "lark_md", "content": f"**⚠️ 本次变化（{total} 项）**"},
+    })
     for label, evts in events_by_addr.items():
         if not evts:
             continue
-        # 分组标题
         elements.append({
             "tag": "div",
-            "text": {
-                "tag": "lark_md",
-                "content": f"**{label}**（{len(evts)} 项变化）",
-            },
+            "text": {"tag": "lark_md", "content": f"**{label}**"},
         })
-        # 每个事件一行
         for ev in evts:
             elements.append({
                 "tag": "div",
                 "text": {"tag": "lark_md", "content": _event_line(ev)},
             })
+
+    # --- 第二部分：当前全量持仓 ---
+    elements.append({"tag": "hr"})
+    elements.append({
+        "tag": "div",
+        "text": {"tag": "lark_md", "content": "**📋 当前持仓全貌**"},
+    })
+
+    for label, addr in ADDRESSES.items():
+        # 只展示本次有变化的地址的持仓（无变化的地址不重复刷屏）
+        if label not in events_by_addr:
+            continue
+        state = current_states.get(addr)
+        if not state:
+            continue
+
+        perps = state.get("perps", {})
+        spots = state.get("spots", {})
+
+        elements.append({
+            "tag": "div",
+            "text": {"tag": "lark_md", "content": f"**{label}**"},
+        })
+
+        # 永续持仓
+        if perps:
+            for coin in sorted(perps.keys()):
+                elements.append({
+                    "tag": "div",
+                    "text": {"tag": "lark_md", "content": _position_line(coin, perps[coin])},
+                })
+        else:
+            elements.append({
+                "tag": "div",
+                "text": {"tag": "lark_md", "content": "　· 永续：无持仓"},
+            })
+
+        # 现货持仓（过滤稳定币）
+        non_stable_spots = {k: v for k, v in spots.items() if k not in STABLECOINS}
+        if non_stable_spots:
+            for coin in sorted(non_stable_spots.keys()):
+                elements.append({
+                    "tag": "div",
+                    "text": {"tag": "lark_md", "content": _spot_line(coin, non_stable_spots[coin])},
+                })
 
     card = {
         "msg_type": "interactive",
@@ -330,13 +402,6 @@ def build_card(events_by_addr: dict) -> dict:
                 },
             },
             "elements": [
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": f"检测到 **{total}** 项持仓变化，共 **{len(events_by_addr)}** 个地址：",
-                    },
-                },
                 *elements,
                 {"tag": "hr"},
                 {
@@ -344,7 +409,7 @@ def build_card(events_by_addr: dict) -> dict:
                     "elements": [
                         {
                             "tag": "plain_text",
-                            "content": "多=红 · 空=绿 · 由 GitHub Actions 自动监控",
+                            "content": "多=红 · 空=绿 · 浮盈红/浮亏绿 · 由 GitHub Actions 自动监控",
                         }
                     ],
                 },
@@ -431,7 +496,7 @@ def main() -> None:
             print(f"  - 【{label}】{ev['kind']} {direction} {ev['text']}")
 
     try:
-        card = build_card(events_by_addr)
+        card = build_card(events_by_addr, new_snap)
         send_feishu(card)
         print("已推送到飞书群。")
     except Exception as e:
