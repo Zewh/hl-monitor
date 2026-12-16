@@ -267,15 +267,15 @@ def compare(old: dict, new: dict) -> list:
 # ---------------------------------------------------------------------------
 
 # 事件类型 -> 标签颜色（飞书 lark_md 支持的颜色枚举）
-# 方向着色：多 -> 红，空 -> 绿（遵循国内涨红跌绿惯例）；中性 -> 灰/蓝
+# 方向着色：多 -> 绿，空 -> 红（绿涨红跌）；中性 -> 灰/蓝
 KIND_COLOR = {
-    "开仓": "red",
+    "开仓": "green",
     "平仓": "grey",
-    "加仓": "red",
-    "减仓": "green",
+    "加仓": "green",
+    "减仓": "red",
     "方向反转": "orange",
-    "现货买入": "red",
-    "现货卖出": "green",
+    "现货买入": "green",
+    "现货卖出": "red",
     "现货清仓": "grey",
 }
 
@@ -287,9 +287,9 @@ def _event_line(ev: dict) -> str:
     text = ev.get("text", "")
 
     if direction == "多":
-        color = "red"
-    elif direction == "空":
         color = "green"
+    elif direction == "空":
+        color = "red"
     else:
         color = KIND_COLOR.get(kind, "grey")
 
@@ -300,11 +300,11 @@ def _event_line(ev: dict) -> str:
 
 
 def _fmt_pnl(pnl: float) -> str:
-    """格式化浮动盈亏，带正负号和颜色。"""
+    """格式化浮动盈亏，带正负号和颜色（盈绿亏红）。"""
     if pnl > 0:
-        return f"<font color=red>+${pnl:,.2f}</font>"
+        return f"<font color=green>+${pnl:,.2f}</font>"
     if pnl < 0:
-        return f"<font color=green>-${abs(pnl):,.2f}</font>"
+        return f"<font color=red>-${abs(pnl):,.2f}</font>"
     return "$0.00"
 
 
@@ -317,7 +317,7 @@ def _position_line(coin: str, pos: dict) -> str:
     lev = pos.get("leverage", 0)
 
     direction = "多" if szi > 0 else "空"
-    color = "red" if szi > 0 else "green"
+    color = "green" if szi > 0 else "red"
     tag = f"<font color={color}>{direction}</font>"
     qty = f"{abs(szi):,.4g}"
 
@@ -434,7 +434,7 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
                     "elements": [
                         {
                             "tag": "plain_text",
-                            "content": "多=红 · 空=绿 · 浮盈红/浮亏绿 · 由 GitHub Actions 自动监控",
+                            "content": "多=绿 · 空=红 · 浮盈绿/浮亏红 · 由 GitHub Actions 自动监控",
                         }
                     ],
                 },
