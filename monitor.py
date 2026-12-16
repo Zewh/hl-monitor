@@ -147,7 +147,13 @@ def scan_address(user: str) -> dict:
 
 
 def compare(old: dict, new: dict) -> list:
-    """对比新旧快照，返回变化描述列表（每条为一句话）。"""
+    """对比新旧快照，返回结构化事件列表。
+
+    每个事件为 dict：
+      - kind: 事件类型（开仓/平仓/加仓/减仓/方向反转/现货买入/现货卖出/现货清仓）
+      - direction: "多" / "空" / "" （现货为 ""）
+      - text: 人类可读的描述文本
+    """
     events = []
 
     old_perps = old.get("perps", {})
@@ -162,11 +168,19 @@ def compare(old: dict, new: dict) -> list:
         if o is None and n is not None:
             # 开仓
             direction = "多" if n["szi"] > 0 else "空"
-            events.append(f"开仓 {coin} 方向:{direction} 数量:{abs(n['szi']):.4g} 名义:${n['positionValue']:,.2f}")
+            events.append({
+                "kind": "开仓",
+                "direction": direction,
+                "text": f"{coin} {direction} {abs(n['szi']):.4g} 名义 ${n['positionValue']:,.0f}",
+            })
         elif o is not None and n is None:
             # 平仓
             direction = "多" if o["szi"] > 0 else "空"
-            events.append(f"平仓 {coin} 方向:{direction} 数量:{abs(o['szi']):.4g}")
+            events.append({
+                "kind": "平仓",
+                "direction": direction,
+                "text": f"{coin} {direction} {abs(o['szi']):.4g}",
+            })
         else:
             # 持仓仍在，判断 加仓 / 减仓 / 方向反转
             o_szi, n_szi = o["szi"], n["szi"]
@@ -174,22 +188,24 @@ def compare(old: dict, new: dict) -> list:
             n_dir = 1 if n_szi > 0 else (-1 if n_szi < 0 else 0)
             if o_dir * n_dir < 0:
                 # 方向反转（多转空 / 空转多）
-                events.append(
-                    f"方向反转 {coin} "
-                    f"{'多' if o_szi > 0 else '空'}->{'多' if n_szi > 0 else '空'} "
-                    f"数量:{o_szi:.4g}->{n_szi:.4g}"
-                )
+                events.append({
+                    "kind": "方向反转",
+                    "direction": "多" if n_szi > 0 else "空",
+                    "text": f"{coin} {'多' if o_szi > 0 else '空'}→{'多' if n_szi > 0 else '空'} {o_szi:.4g}→{n_szi:.4g}",
+                })
             elif n_dir != 0 and abs(n_szi) != abs(o_szi):
                 if abs(n_szi) > abs(o_szi):
-                    events.append(
-                        f"加仓 {coin} 方向:{'多' if n_szi > 0 else '空'} "
-                        f"数量:{abs(o_szi):.4g}->{abs(n_szi):.4g}"
-                    )
+                    events.append({
+                        "kind": "加仓",
+                        "direction": "多" if n_szi > 0 else "空",
+                        "text": f"{coin} {'多' if n_szi > 0 else '空'} {abs(o_szi):.4g}→{abs(n_szi):.4g}",
+                    })
                 else:
-                    events.append(
-                        f"减仓 {coin} 方向:{'多' if n_szi > 0 else '空'} "
-                        f"数量:{abs(o_szi):.4g}->{abs(n_szi):.4g}"
-                    )
+                    events.append({
+                        "kind": "减仓",
+                        "direction": "多" if n_szi > 0 else "空",
+                        "text": f"{coin} {'多' if n_szi > 0 else '空'} {abs(o_szi):.4g}→{abs(n_szi):.4g}",
+                    })
 
     all_spots = set(old_spots) | set(new_spots)
     for coin in sorted(all_spots):
@@ -199,9 +215,17 @@ def compare(old: dict, new: dict) -> list:
         o = old_spots.get(coin)
         n = new_spots.get(coin)
         if o is None and n is not None:
-            events.append(f"现货买入 {coin} 数量:{n['total']:.4g}")
+            events.append({
+                "kind": "现货买入",
+                "direction": "",
+                "text": f"{coin} {n['total']:.4g}",
+            })
         elif o is not None and n is None:
-            events.append(f"现货清仓 {coin} 数量:{o['total']:.4g}")
+            events.append({
+                "kind": "现货清仓",
+                "direction": "",
+                "text": f"{coin} {o['total']:.4g}",
+            })
         elif o is not None and n is not None and o["total"] != n["total"]:
             delta = n["total"] - o["total"]
             # 用美元等值变化过滤尘埃噪音（entryNtl 为持仓美元成本口径，近似）
@@ -210,8 +234,18 @@ def compare(old: dict, new: dict) -> list:
             usd_delta = n_usd - o_usd
             if abs(usd_delta) < SPOT_CHANGE_MIN_USD:
                 continue
-            action = "买入" if delta > 0 else "卖出"
-            events.append(f"现货{action} {coin} 数量:{o['total']:.4g}->{n['total']:.4g} (Δ{delta:+.4g})")
+            if delta > 0:
+                events.append({
+                    "kind": "现货买入",
+                    "direction": "",
+                    "text": f"{coin} {o['total']:.4g}→{n['total']:.4g} (Δ{delta:+.4g})",
+                })
+            else:
+                events.append({
+                    "kind": "现货卖出",
+                    "direction": "",
+                    "text": f"{coin} {o['total']:.4g}→{n['total']:.4g} (Δ{delta:+.4g})",
+                })
 
     return events
 
@@ -220,19 +254,114 @@ def compare(old: dict, new: dict) -> list:
 # 飞书推送
 # ---------------------------------------------------------------------------
 
+# 事件类型 -> 标签颜色（飞书 lark_md 支持的颜色枚举）
+# 方向着色：多 -> 红，空 -> 绿（遵循国内涨红跌绿惯例）；中性 -> 灰/蓝
+KIND_COLOR = {
+    "开仓": "red",
+    "平仓": "grey",
+    "加仓": "red",
+    "减仓": "green",
+    "方向反转": "orange",
+    "现货买入": "red",
+    "现货卖出": "green",
+    "现货清仓": "grey",
+}
 
-def send_feishu(text: str) -> None:
-    """向飞书群推送一条文本消息。"""
+
+def _event_line(ev: dict) -> str:
+    """把单个事件渲染成一行 lark_md 文本，方向用彩色标签标注。"""
+    kind = ev.get("kind", "")
+    direction = ev.get("direction", "")
+    text = ev.get("text", "")
+
+    if direction == "多":
+        color = "red"
+    elif direction == "空":
+        color = "green"
+    else:
+        color = KIND_COLOR.get(kind, "grey")
+
+    label = kind if not direction else f"{kind}·{direction}"
+    # lark_md 内联彩色文本
+    tag_md = f"<font color={color}>{label}</font>"
+    return f"{tag_md}  {text}"
+
+
+def build_card(events_by_addr: dict) -> dict:
+    """根据结构化事件组装飞书卡片消息体（JSON 1.0 结构）。
+
+    events_by_addr: { 地址标签: [事件dict, ...] }
+    """
+    now = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+
+    # 统计总数
+    total = sum(len(v) for v in events_by_addr.values())
+
+    elements = []
+
+    # 每个地址一个分组
+    for label, evts in events_by_addr.items():
+        if not evts:
+            continue
+        # 分组标题
+        elements.append({
+            "tag": "div",
+            "text": {
+                "tag": "lark_md",
+                "content": f"**{label}**（{len(evts)} 项变化）",
+            },
+        })
+        # 每个事件一行
+        for ev in evts:
+            elements.append({
+                "tag": "div",
+                "text": {"tag": "lark_md", "content": _event_line(ev)},
+            })
+
+    card = {
+        "msg_type": "interactive",
+        "card": {
+            "config": {"wide_screen_mode": True},
+            "header": {
+                "template": "red",
+                "title": {
+                    "tag": "plain_text",
+                    "content": f"📡 Hyperliquid 持仓异动（{now}）",
+                },
+            },
+            "elements": [
+                {
+                    "tag": "div",
+                    "text": {
+                        "tag": "lark_md",
+                        "content": f"检测到 **{total}** 项持仓变化，共 **{len(events_by_addr)}** 个地址：",
+                    },
+                },
+                *elements,
+                {"tag": "hr"},
+                {
+                    "tag": "note",
+                    "elements": [
+                        {
+                            "tag": "plain_text",
+                            "content": "多=红 · 空=绿 · 由 GitHub Actions 自动监控",
+                        }
+                    ],
+                },
+            ],
+        },
+    }
+    return card
+
+
+def send_feishu(card: dict) -> None:
+    """向飞书群推送一张卡片消息。"""
     if not FEISHU_WEBHOOK:
         print("[warn] 未配置 FEISHU_WEBHOOK，跳过推送", file=sys.stderr)
         return
-    payload = {
-        "msg_type": "text",
-        "content": {"text": text},
-    }
     req = urllib.request.Request(
         FEISHU_WEBHOOK,
-        data=json.dumps(payload).encode("utf-8"),
+        data=json.dumps(card).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
     )
@@ -260,7 +389,7 @@ def save_snapshot(snap: dict) -> None:
 def main() -> None:
     old_snap = load_snapshot()
     new_snap = {}
-    all_events = []
+    events_by_addr = {}  # { 标签: [事件dict, ...] }
 
     for label, addr in ADDRESSES.items():
         print(f"扫描 {label} ({addr}) ...")
@@ -274,8 +403,8 @@ def main() -> None:
         old_state = old_snap.get(addr)
         if old_state:
             events = compare(old_state, state)
-            for ev in events:
-                all_events.append(f"【{label}】{ev}")
+            if events:
+                events_by_addr[label] = events
         else:
             # 首次扫描该地址，仅建基线，不推送
             print(f"  [info] 首次扫描，建立基线")
@@ -290,22 +419,20 @@ def main() -> None:
         print("首次运行：已建立基线快照 snapshot.json，本次不推送。")
         return
 
-    if not all_events:
+    if not events_by_addr:
         print("无变化，静默退出。")
         return
 
-    # 组装推送消息
-    now = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
-    header = f"📡 Hyperliquid 持仓异动提醒（{now}）\n" + "=" * 24 + "\n"
-    body = "\n".join(f"• {ev}" for ev in all_events)
-    text = header + body
-
+    # 打印检测到的变化
     print("检测到变化：")
-    for ev in all_events:
-        print(f"  - {ev}")
+    for label, evts in events_by_addr.items():
+        for ev in evts:
+            direction = ev["direction"] or ""
+            print(f"  - 【{label}】{ev['kind']} {direction} {ev['text']}")
 
     try:
-        send_feishu(text)
+        card = build_card(events_by_addr)
+        send_feishu(card)
         print("已推送到飞书群。")
     except Exception as e:
         print(f"[error] 飞书推送失败: {e}", file=sys.stderr)
