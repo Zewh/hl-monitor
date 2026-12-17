@@ -319,8 +319,22 @@ def _fmt_pnl(pnl: float) -> str:
     return "$0.00"
 
 
-def _position_line(coin: str, pos: dict) -> str:
-    """渲染一行永续持仓：方向 + 币种 + 持仓量 + 浮盈亏 + 均价 + 强平价 + 杠杆。"""
+def _num(v: float) -> str:
+    """紧凑数值格式化：整数不带小数，浮点保留有效位。"""
+    if v == 0:
+        return "0"
+    a = abs(v)
+    if a >= 1000:
+        return f"{v:,.0f}"
+    if a >= 100:
+        return f"{v:,.2f}"
+    if a >= 1:
+        return f"{v:,.3g}"
+    return f"{v:,.4g}"
+
+
+def _position_row(coin: str, pos: dict) -> dict:
+    """渲染一行永续持仓，返回一个 column_set 元素（方向+币种 / 持仓量 / 浮盈亏 三列对齐）。"""
     szi = pos.get("szi", 0)
     pnl = pos.get("unrealizedPnl", 0)
     entry_px = pos.get("entryPx", 0)
@@ -328,37 +342,90 @@ def _position_line(coin: str, pos: dict) -> str:
     lev = pos.get("leverage", 0)
 
     direction = "多" if szi > 0 else "空"
-    color = "green" if szi > 0 else "red"
-    tag = f"<font color={color}>{direction}</font>"
-    qty = f"{abs(szi):,.4g}"
+    dcolor = "green" if szi > 0 else "red"
+    qty = _num(abs(szi))
 
-    # 第一行：方向 + 币种 + 持仓量 + 浮盈亏
-    line1 = f"{tag} **{coin}**　持仓量 {qty}　浮盈亏 {_fmt_pnl(pnl)}"
-
-    # 第二行：开仓均价 / 强平价 / 杠杆
     lev_str = f"{lev:g}x" if lev > 0 else "-"
-    line2 = (
-        f"　　<font color=grey>开仓价 {entry_px:,.4g} · "
-        f"强平价 {liq_px:,.4g} · 杠杆 {lev_str}</font>"
+
+    # 第一列：方向标签 + 币种（宽）
+    col1 = (
+        f"<font color={dcolor}>{direction}</font> **{coin}**\n"
+        f"<font color=grey>开 {_num(entry_px)} · 强平 {_num(liq_px)} · {lev_str}</font>"
     )
 
-    return line1 + "\n" + line2
+    # 第二列：持仓量
+    col2 = f"<font color=grey>持仓</font>\n**{qty}**"
+
+    # 第三列：浮盈亏（右对齐）
+    col3 = f"<font color=grey>浮盈亏</font>\n{_fmt_pnl(pnl)}"
+
+    return {
+        "tag": "column_set",
+        "flex_mode": "none",
+        "background_style": "default",
+        "horizontal_spacing": "8px",
+        "columns": [
+            {
+                "tag": "column",
+                "width": "weighted",
+                "weight": 3,
+                "elements": [{"tag": "div", "text": {"tag": "lark_md", "content": col1}}],
+            },
+            {
+                "tag": "column",
+                "width": "weighted",
+                "weight": 1,
+                "vertical_align": "top",
+                "elements": [{"tag": "div", "text": {"tag": "lark_md", "content": col2, "text_align": "right"}}],
+            },
+            {
+                "tag": "column",
+                "width": "weighted",
+                "weight": 2,
+                "vertical_align": "top",
+                "elements": [{"tag": "div", "text": {"tag": "lark_md", "content": col3, "text_align": "right"}}],
+            },
+        ],
+    }
 
 
-def _spot_line(coin: str, bal: dict) -> str:
-    """渲染一行现货持仓：数量。"""
+def _spot_row(coin: str, bal: dict) -> dict:
+    """渲染一行现货持仓：币种 + 数量（右对齐）。"""
     total = bal.get("total", 0)
-    return f"▪ **{coin}** 数量 {total:,.4g}"
+    return {
+        "tag": "column_set",
+        "flex_mode": "none",
+        "background_style": "default",
+        "horizontal_spacing": "8px",
+        "columns": [
+            {
+                "tag": "column",
+                "width": "weighted",
+                "weight": 3,
+                "elements": [
+                    {"tag": "div", "text": {"tag": "lark_md", "content": f"<font color=grey>现货</font> **{coin}**"}},
+                ],
+            },
+            {
+                "tag": "column",
+                "width": "weighted",
+                "weight": 3,
+                "vertical_align": "top",
+                "elements": [
+                    {"tag": "div", "text": {"tag": "lark_md", "content": f"**{_num(total)}**", "text_align": "right"}},
+                ],
+            },
+        ],
+    }
 
 
-def _addr_title(label: str) -> dict:
-    """生成地址标题 div 元素（大字、醒目）。"""
+def _addr_heading(label: str) -> dict:
+    """地址分区标题：带背景色块，增强模块感。"""
     return {
         "tag": "div",
         "text": {
-            "tag": "plain_text",
-            "content": label,
-            "text_size": "heading",
+            "tag": "lark_md",
+            "content": f"**{label}**",
         },
     }
 
@@ -366,13 +433,11 @@ def _addr_title(label: str) -> dict:
 def build_card(events_by_addr: dict, current_states: dict) -> dict:
     """组装飞书卡片消息体（JSON 1.0 结构）。
 
-    结构：顶部为本次变化，下方为该地址当前全量持仓（永续 + 现货）。
-
-    events_by_addr: { 地址标签: [事件dict, ...] }
-    current_states: { 地址: {"perps": {...}, "spots": {...}} }
+    结构：
+      - 顶部：本次变化（每地址一段，事件带彩色标签）
+      - 下方：当前全量持仓（每地址一个分区，永续用三列对齐表格，现货单列）
     """
     now = datetime.datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S")
-
     total = sum(len(v) for v in events_by_addr.values())
 
     elements = []
@@ -380,12 +445,17 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
     # --- 第一部分：本次变化 ---
     elements.append({
         "tag": "div",
-        "text": {"tag": "lark_md", "content": f"**⚠️ 本次变化（{total} 项）**"},
+        "text": {"tag": "lark_md", "content": f"**⚡ 本次变化 · {total} 项**"},
     })
+    if total == 0:
+        elements.append({
+            "tag": "div",
+            "text": {"tag": "lark_md", "content": "<font color=grey>本周期无仓位变化</font>"},
+        })
     for label, evts in events_by_addr.items():
         if not evts:
             continue
-        elements.append(_addr_title(label))
+        elements.append(_addr_heading(label))
         for ev in evts:
             elements.append({
                 "tag": "div",
@@ -396,11 +466,10 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
     elements.append({"tag": "hr"})
     elements.append({
         "tag": "div",
-        "text": {"tag": "lark_md", "content": "**📋 当前持仓全貌**"},
+        "text": {"tag": "lark_md", "content": "**📋 当前持仓**"},
     })
 
     for label, addr in ADDRESSES.items():
-        # 三个地址全部展示，空仓的也展示（空仓是一种信号）
         state = current_states.get(addr)
         if not state:
             continue
@@ -408,29 +477,50 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
         perps = state.get("perps", {})
         spots = state.get("spots", {})
 
-        elements.append(_addr_title(label))
+        elements.append(_addr_heading(label))
 
-        # 永续持仓
+        # 永续持仓：三列对齐表格
         if perps:
+            # 表头
+            elements.append({
+                "tag": "column_set",
+                "flex_mode": "none",
+                "background_style": "default",
+                "horizontal_spacing": "8px",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 3,
+                        "elements": [{"tag": "div", "text": {"tag": "lark_md", "content": "<font color=grey>标的</font>"}}],
+                    },
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 1,
+                        "elements": [{"tag": "div", "text": {"tag": "lark_md", "content": "<font color=grey>持仓</font>", "text_align": "right"}}],
+                    },
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 2,
+                        "elements": [{"tag": "div", "text": {"tag": "lark_md", "content": "<font color=grey>浮盈亏</font>", "text_align": "right"}}],
+                    },
+                ],
+            })
             for coin in sorted(perps.keys()):
-                elements.append({
-                    "tag": "div",
-                    "text": {"tag": "lark_md", "content": _position_line(coin, perps[coin])},
-                })
+                elements.append(_position_row(coin, perps[coin]))
         else:
             elements.append({
                 "tag": "div",
-                "text": {"tag": "lark_md", "content": "　· 永续：无持仓"},
+                "text": {"tag": "lark_md", "content": "<font color=grey>· 永续：无持仓</font>"},
             })
 
         # 现货持仓（过滤稳定币）
         non_stable_spots = {k: v for k, v in spots.items() if k not in STABLECOINS}
         if non_stable_spots:
             for coin in sorted(non_stable_spots.keys()):
-                elements.append({
-                    "tag": "div",
-                    "text": {"tag": "lark_md", "content": _spot_line(coin, non_stable_spots[coin])},
-                })
+                elements.append(_spot_row(coin, non_stable_spots[coin]))
 
     card = {
         "msg_type": "interactive",
@@ -440,7 +530,7 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
                 "template": "red",
                 "title": {
                     "tag": "plain_text",
-                    "content": f"📡 Hyperliquid 持仓异动（{now}）",
+                    "content": f"📡 Hyperliquid 持仓异动 · {now}",
                 },
             },
             "elements": [
@@ -451,7 +541,7 @@ def build_card(events_by_addr: dict, current_states: dict) -> dict:
                     "elements": [
                         {
                             "tag": "plain_text",
-                            "content": "多=绿 · 空=红 · 浮盈绿/浮亏红 · 由 GitHub Actions 自动监控",
+                            "content": "多=绿 · 空=红 · 浮盈绿/浮亏红 · 开仓价/强平价/杠杆见标的行",
                         }
                     ],
                 },
