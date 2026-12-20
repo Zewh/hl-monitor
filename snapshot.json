@@ -4,16 +4,16 @@
       "xyz:NVDA": {
         "szi": -1004.651,
         "entryPx": 210.0,
-        "positionValue": 140681.27953,
-        "unrealizedPnl": 70296.23865,
-        "liquidationPx": 524.7233652769,
+        "positionValue": 140751.6051,
+        "unrealizedPnl": 70225.91308,
+        "liquidationPx": 524.7343190946,
         "leverage": 10.0
       },
       "xyz:CRWV": {
         "szi": -3000.0,
         "entryPx": 50.5418,
-        "positionValue": 168033.0,
-        "unrealizedPnl": -16407.36747,
+        "positionValue": 168009.0,
+        "unrealizedPnl": -16383.36747,
         "liquidationPx": 88.1625118711,
         "leverage": 2.0
       },
@@ -28,33 +28,33 @@
       "xyz:BE": {
         "szi": -300.0,
         "entryPx": 227.0533,
-        "positionValue": 63654.0,
-        "unrealizedPnl": 4462.0,
+        "positionValue": 63651.0,
+        "unrealizedPnl": 4465.0,
         "liquidationPx": 324.8750575175,
         "leverage": 2.0
       },
       "xyz:AAOI": {
         "szi": -2000.0,
         "entryPx": 44.12,
-        "positionValue": 70790.0,
-        "unrealizedPnl": 17450.0,
+        "positionValue": 70788.0,
+        "unrealizedPnl": 17452.0,
         "liquidationPx": 82.2536572076,
         "leverage": 2.0
       },
       "xyz:ANT": {
         "szi": 1.0,
         "entryPx": 84.994,
-        "positionValue": 153.46,
-        "unrealizedPnl": 68.466,
+        "positionValue": 153.41,
+        "unrealizedPnl": 68.416,
         "liquidationPx": 43.6954778947,
         "leverage": 2.0
       },
       "io:OAI": {
         "szi": -104.122,
         "entryPx": 1347.711,
-        "positionValue": 152007.7078,
-        "unrealizedPnl": -11681.2929,
-        "liquidationPx": 4971.8568772579,
+        "positionValue": 151997.2956,
+        "unrealizedPnl": -11670.8807,
+        "liquidationPx": 4971.217830675,
         "leverage": 2.0
       }
     },
@@ -79,8 +79,8 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 105942.973,
-        "unrealizedPnl": -3211.90069,
+        "positionValue": 105926.963,
+        "unrealizedPnl": -3195.89069,
         "liquidationPx": 656.0632941221,
         "leverage": 3.0
       },
@@ -89,7 +89,7 @@
         "entryPx": 136.028,
         "positionValue": 280494.0,
         "unrealizedPnl": -35643.5189,
-        "liquidationPx": 693.3015874981,
+        "liquidationPx": 693.3261882298,
         "leverage": 3.0
       }
     },
