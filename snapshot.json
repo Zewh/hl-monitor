@@ -6,7 +6,7 @@
         "entryPx": 210.0,
         "positionValue": 141665.83751,
         "unrealizedPnl": 69311.68067,
-        "liquidationPx": 507.0397530481,
+        "liquidationPx": 507.0266951948,
         "leverage": 10.0
       },
       "xyz:CRWV": {
@@ -20,16 +20,16 @@
       "xyz:SPCX": {
         "szi": -2000.0,
         "entryPx": 140.8769,
-        "positionValue": 310520.0,
-        "unrealizedPnl": -28766.1143,
+        "positionValue": 310500.0,
+        "unrealizedPnl": -28746.1143,
         "liquidationPx": 208.9113174615,
         "leverage": 3.0
       },
       "xyz:BE": {
         "szi": -300.0,
         "entryPx": 227.0533,
-        "positionValue": 63423.0,
-        "unrealizedPnl": 4693.0,
+        "positionValue": 63417.0,
+        "unrealizedPnl": 4699.0,
         "liquidationPx": 324.9729515714,
         "leverage": 2.0
       },
@@ -52,8 +52,8 @@
       "io:OAI": {
         "szi": -124.122,
         "entryPx": 1371.444,
-        "positionValue": 197416.041,
-        "unrealizedPnl": -27189.6261,
+        "positionValue": 197428.4532,
+        "unrealizedPnl": -27202.0383,
         "liquidationPx": 4393.6388078429,
         "leverage": 2.0
       }
@@ -70,8 +70,8 @@
       "PURR": {
         "szi": 69112.0,
         "entryPx": 0.073161,
-        "positionValue": 5290.730936,
-        "unrealizedPnl": 234.41686,
+        "positionValue": 5289.003136,
+        "unrealizedPnl": 232.68906,
         "liquidationPx": 0.0,
         "leverage": 3.0
       }
@@ -92,8 +92,8 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 111628.124,
-        "unrealizedPnl": -8897.05169,
+        "positionValue": 111668.149,
+        "unrealizedPnl": -8937.07669,
         "liquidationPx": 656.8985260587,
         "leverage": 3.0
       },
@@ -102,7 +102,7 @@
         "entryPx": 136.028,
         "positionValue": 279450.0,
         "unrealizedPnl": -34599.5189,
-        "liquidationPx": 690.2471474423,
+        "liquidationPx": 690.2271024016,
         "leverage": 3.0
       }
     },
