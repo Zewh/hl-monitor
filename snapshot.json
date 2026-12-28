@@ -4,65 +4,65 @@
       "xyz:NVDA": {
         "szi": -1004.651,
         "entryPx": 210.0,
-        "positionValue": 141545.27939,
-        "unrealizedPnl": 69432.23879,
-        "liquidationPx": 493.1549821866,
+        "positionValue": 141706.02355,
+        "unrealizedPnl": 69271.49463,
+        "liquidationPx": 492.9329986807,
         "leverage": 10.0
       },
       "xyz:CRWV": {
         "szi": -3000.0,
         "entryPx": 50.5418,
-        "positionValue": 171465.0,
-        "unrealizedPnl": -19839.36747,
+        "positionValue": 171375.0,
+        "unrealizedPnl": -19749.36747,
         "liquidationPx": 88.1875433295,
         "leverage": 2.0
       },
       "xyz:SPCX": {
         "szi": -2000.0,
         "entryPx": 140.8769,
-        "positionValue": 309300.0,
-        "unrealizedPnl": -27546.1143,
+        "positionValue": 309440.0,
+        "unrealizedPnl": -27686.1143,
         "liquidationPx": 208.9441762849,
         "leverage": 3.0
       },
       "xyz:BE": {
         "szi": -300.0,
         "entryPx": 227.0533,
-        "positionValue": 63618.0,
-        "unrealizedPnl": 4498.0,
+        "positionValue": 63678.0,
+        "unrealizedPnl": 4438.0,
         "liquidationPx": 324.9896418444,
         "leverage": 2.0
       },
       "xyz:AAOI": {
         "szi": -2000.0,
         "entryPx": 44.12,
-        "positionValue": 63140.0,
-        "unrealizedPnl": 25100.0,
+        "positionValue": 63254.0,
+        "unrealizedPnl": 24986.0,
         "liquidationPx": 82.2933940514,
         "leverage": 2.0
       },
       "xyz:ANT": {
         "szi": 1.0,
         "entryPx": 84.994,
-        "positionValue": 154.33,
-        "unrealizedPnl": 69.336,
+        "positionValue": 154.43,
+        "unrealizedPnl": 69.436,
         "liquidationPx": 43.1928926316,
         "leverage": 2.0
       },
       "xyz:ANDURIL": {
         "szi": -116.33,
         "entryPx": 225.2633,
-        "positionValue": 26709.368,
-        "unrealizedPnl": -504.478,
+        "positionValue": 26714.0212,
+        "unrealizedPnl": -509.1312,
         "liquidationPx": 409.5665238467,
         "leverage": 1.0
       },
       "io:OAI": {
         "szi": -124.122,
         "entryPx": 1371.444,
-        "positionValue": 186840.8466,
-        "unrealizedPnl": -16614.4317,
-        "liquidationPx": 4203.0016551234,
+        "positionValue": 187039.4418,
+        "unrealizedPnl": -16813.0269,
+        "liquidationPx": 4202.2358324626,
         "leverage": 2.0
       }
     },
@@ -78,8 +78,8 @@
       "PURR": {
         "szi": 69112.0,
         "entryPx": 0.073161,
-        "positionValue": 5204.47916,
-        "unrealizedPnl": 148.165084,
+        "positionValue": 5220.02936,
+        "unrealizedPnl": 163.715284,
         "liquidationPx": 0.0,
         "leverage": 3.0
       }
@@ -100,26 +100,34 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 109052.115,
-        "unrealizedPnl": -6321.04269,
-        "liquidationPx": 651.6703990559,
+        "positionValue": 109197.806,
+        "unrealizedPnl": -6466.73369,
+        "liquidationPx": 639.4395823105,
         "leverage": 3.0
       },
       "xyz:SPCX": {
         "szi": -1800.0,
         "entryPx": 136.028,
-        "positionValue": 278388.0,
-        "unrealizedPnl": -33537.5189,
-        "liquidationPx": 686.3596225382,
+        "positionValue": 278550.0,
+        "unrealizedPnl": -33699.5189,
+        "liquidationPx": 675.2227444678,
         "leverage": 3.0
       },
       "xyz:KRAKEN": {
-        "szi": -0.8,
+        "szi": -1.5,
         "entryPx": 14.099,
-        "positionValue": 11.2328,
-        "unrealizedPnl": 0.0464,
-        "liquidationPx": 11379.6575704545,
+        "positionValue": 21.024,
+        "unrealizedPnl": 0.1245,
+        "liquidationPx": 12137.2333278788,
         "leverage": 4.0
+      },
+      "io:KRAK": {
+        "szi": -85.9,
+        "entryPx": 13.34608,
+        "positionValue": 1148.3112,
+        "unrealizedPnl": -1.8821,
+        "liquidationPx": 123.9912931781,
+        "leverage": 3.0
       }
     },
     "spots": {
