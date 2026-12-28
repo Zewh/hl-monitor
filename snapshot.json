@@ -4,65 +4,65 @@
       "xyz:NVDA": {
         "szi": -1004.651,
         "entryPx": 210.0,
-        "positionValue": 138350.48921,
-        "unrealizedPnl": 72627.02897,
-        "liquidationPx": 502.1244593454,
+        "positionValue": 138250.02411,
+        "unrealizedPnl": 72727.49407,
+        "liquidationPx": 495.6791972351,
         "leverage": 10.0
       },
       "xyz:CRWV": {
         "szi": -3000.0,
         "entryPx": 50.5418,
-        "positionValue": 162144.0,
-        "unrealizedPnl": -10518.36747,
+        "positionValue": 161880.0,
+        "unrealizedPnl": -10254.36747,
         "liquidationPx": 88.1865090403,
         "leverage": 2.0
       },
       "xyz:SPCX": {
         "szi": -2000.0,
         "entryPx": 140.8769,
-        "positionValue": 304580.0,
-        "unrealizedPnl": -22826.1143,
+        "positionValue": 304460.0,
+        "unrealizedPnl": -22706.1143,
         "liquidationPx": 208.9339749712,
         "leverage": 3.0
       },
       "xyz:BE": {
         "szi": -300.0,
         "entryPx": 227.0533,
-        "positionValue": 61395.0,
-        "unrealizedPnl": 6721.0,
+        "positionValue": 61353.0,
+        "unrealizedPnl": 6763.0,
         "liquidationPx": 324.9760837048,
         "leverage": 2.0
       },
       "xyz:AAOI": {
         "szi": -2000.0,
         "entryPx": 44.12,
-        "positionValue": 61592.0,
-        "unrealizedPnl": 26648.0,
+        "positionValue": 61602.0,
+        "unrealizedPnl": 26638.0,
         "liquidationPx": 82.2846738381,
         "leverage": 2.0
       },
       "xyz:ANT": {
         "szi": 1.0,
         "entryPx": 84.994,
-        "positionValue": 153.48,
-        "unrealizedPnl": 68.486,
+        "positionValue": 153.8,
+        "unrealizedPnl": 68.806,
         "liquidationPx": 43.2289263158,
         "leverage": 2.0
       },
       "xyz:ANDURIL": {
-        "szi": -70.37,
+        "szi": -100.0,
         "entryPx": 224.0,
-        "positionValue": 15760.0652,
-        "unrealizedPnl": 2.8148,
-        "liquidationPx": 407.2668214115,
+        "positionValue": 22374.0,
+        "unrealizedPnl": 26.0,
+        "liquidationPx": 407.2667613273,
         "leverage": 1.0
       },
       "io:OAI": {
         "szi": -124.122,
         "entryPx": 1371.444,
-        "positionValue": 187858.647,
-        "unrealizedPnl": -17632.2321,
-        "liquidationPx": 4304.9343452335,
+        "positionValue": 187771.7616,
+        "unrealizedPnl": -17545.3467,
+        "liquidationPx": 4255.5750672031,
         "leverage": 2.0
       }
     },
@@ -78,8 +78,8 @@
       "PURR": {
         "szi": 69112.0,
         "entryPx": 0.073161,
-        "positionValue": 5095.97332,
-        "unrealizedPnl": 39.659244,
+        "positionValue": 5109.1046,
+        "unrealizedPnl": 52.790524,
         "liquidationPx": 0.0,
         "leverage": 3.0
       }
@@ -100,17 +100,17 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 108253.216,
-        "unrealizedPnl": -5522.14369,
-        "liquidationPx": 660.223705117,
+        "positionValue": 108397.6262,
+        "unrealizedPnl": -5666.55389,
+        "liquidationPx": 660.256630967,
         "leverage": 3.0
       },
       "xyz:SPCX": {
         "szi": -1800.0,
         "entryPx": 136.028,
-        "positionValue": 274086.0,
-        "unrealizedPnl": -29235.5189,
-        "liquidationPx": 692.2175244916,
+        "positionValue": 274032.0,
+        "unrealizedPnl": -29181.5189,
+        "liquidationPx": 692.1355220526,
         "leverage": 3.0
       }
     },
