@@ -4,65 +4,65 @@
       "xyz:NVDA": {
         "szi": -1004.651,
         "entryPx": 210.0,
-        "positionValue": 141756.2561,
-        "unrealizedPnl": 69221.26208,
-        "liquidationPx": 470.6180519933,
+        "positionValue": 141655.791,
+        "unrealizedPnl": 69321.72718,
+        "liquidationPx": 470.6441676999,
         "leverage": 10.0
       },
       "xyz:CRWV": {
         "szi": -3000.0,
         "entryPx": 50.5418,
-        "positionValue": 170859.0,
-        "unrealizedPnl": -19233.36747,
+        "positionValue": 171015.0,
+        "unrealizedPnl": -19389.36747,
         "liquidationPx": 88.1863818537,
         "leverage": 2.0
       },
       "xyz:SPCX": {
         "szi": -2000.0,
         "entryPx": 140.8769,
-        "positionValue": 314860.0,
-        "unrealizedPnl": -33106.1143,
+        "positionValue": 315800.0,
+        "unrealizedPnl": -34046.1143,
         "liquidationPx": 208.9661513473,
         "leverage": 3.0
       },
       "xyz:BE": {
         "szi": -300.0,
         "entryPx": 227.0533,
-        "positionValue": 64347.0,
-        "unrealizedPnl": 3769.0,
+        "positionValue": 64326.0,
+        "unrealizedPnl": 3790.0,
         "liquidationPx": 325.0211312159,
         "leverage": 2.0
       },
       "xyz:AAOI": {
         "szi": -2000.0,
         "entryPx": 44.12,
-        "positionValue": 62300.0,
-        "unrealizedPnl": 25940.0,
+        "positionValue": 62232.0,
+        "unrealizedPnl": 26008.0,
         "liquidationPx": 82.3010215557,
         "leverage": 2.0
       },
       "xyz:ANT": {
         "szi": 1.0,
         "entryPx": 84.994,
-        "positionValue": 155.34,
-        "unrealizedPnl": 70.346,
+        "positionValue": 155.33,
+        "unrealizedPnl": 70.336,
         "liquidationPx": 43.1651652632,
         "leverage": 2.0
       },
       "xyz:ANDURIL": {
         "szi": -200.0,
         "entryPx": 228.5,
-        "positionValue": 46314.0,
-        "unrealizedPnl": -614.0,
+        "positionValue": 46282.0,
+        "unrealizedPnl": -582.0,
         "liquidationPx": 415.4509775182,
         "leverage": 1.0
       },
       "io:OAI": {
         "szi": -124.122,
         "entryPx": 1371.444,
-        "positionValue": 190477.6212,
-        "unrealizedPnl": -20251.2063,
-        "liquidationPx": 4058.4068372854,
+        "positionValue": 190440.3846,
+        "unrealizedPnl": -20213.9697,
+        "liquidationPx": 4058.8663308804,
         "leverage": 2.0
       }
     },
@@ -78,8 +78,8 @@
       "PURR": {
         "szi": 69112.0,
         "entryPx": 0.073161,
-        "positionValue": 5239.864504,
-        "unrealizedPnl": 183.550428,
+        "positionValue": 5253.756016,
+        "unrealizedPnl": 197.44194,
         "liquidationPx": 0.0,
         "leverage": 3.0
       }
@@ -100,24 +100,24 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 109045.711,
-        "unrealizedPnl": -6314.63869,
-        "liquidationPx": 628.8161299569,
+        "positionValue": 109273.053,
+        "unrealizedPnl": -6541.98069,
+        "liquidationPx": 628.5746737242,
         "leverage": 3.0
       },
       "xyz:SPCX": {
         "szi": -1800.0,
         "entryPx": 136.028,
-        "positionValue": 283860.0,
-        "unrealizedPnl": -39009.5189,
-        "liquidationPx": 668.5698692217,
+        "positionValue": 284202.0,
+        "unrealizedPnl": -39351.5189,
+        "liquidationPx": 668.4404875957,
         "leverage": 3.0
       },
       "xyz:KRAKEN": {
         "szi": -315.3,
         "entryPx": 14.11041,
-        "positionValue": 4471.5846,
-        "unrealizedPnl": -22.5699,
+        "positionValue": 4472.5305,
+        "unrealizedPnl": -23.5158,
         "liquidationPx": 73.6988487962,
         "leverage": 4.0
       },
@@ -132,8 +132,8 @@
       "io:KRAK": {
         "szi": -111.1,
         "entryPx": 13.33971,
-        "positionValue": 1471.7417,
-        "unrealizedPnl": 10.301,
+        "positionValue": 1471.8528,
+        "unrealizedPnl": 10.1899,
         "liquidationPx": 99.5853193796,
         "leverage": 3.0
       }
