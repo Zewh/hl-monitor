@@ -4,65 +4,65 @@
       "xyz:NVDA": {
         "szi": -1004.651,
         "entryPx": 210.0,
-        "positionValue": 140359.79121,
-        "unrealizedPnl": 70617.72697,
-        "liquidationPx": 475.1398275343,
+        "positionValue": 140329.65168,
+        "unrealizedPnl": 70647.8665,
+        "liquidationPx": 475.0745382679,
         "leverage": 10.0
       },
       "xyz:CRWV": {
         "szi": -3000.0,
         "entryPx": 50.5418,
-        "positionValue": 168564.0,
-        "unrealizedPnl": -16938.36747,
+        "positionValue": 168543.0,
+        "unrealizedPnl": -16917.36747,
         "liquidationPx": 88.1878353663,
         "leverage": 2.0
       },
       "xyz:SPCX": {
         "szi": -2000.0,
         "entryPx": 140.8769,
-        "positionValue": 308780.0,
-        "unrealizedPnl": -27026.1143,
+        "positionValue": 308720.0,
+        "unrealizedPnl": -26966.1143,
         "liquidationPx": 208.9737810376,
         "leverage": 3.0
       },
       "xyz:BE": {
         "szi": -300.0,
         "entryPx": 227.0533,
-        "positionValue": 62391.0,
-        "unrealizedPnl": 5725.0,
+        "positionValue": 62370.0,
+        "unrealizedPnl": 5746.0,
         "liquidationPx": 325.0314847302,
         "leverage": 2.0
       },
       "xyz:AAOI": {
         "szi": -2000.0,
         "entryPx": 44.12,
-        "positionValue": 61540.0,
-        "unrealizedPnl": 26700.0,
+        "positionValue": 61536.0,
+        "unrealizedPnl": 26704.0,
         "liquidationPx": 82.304094589,
         "leverage": 2.0
       },
       "xyz:ANT": {
         "szi": 1.0,
         "entryPx": 84.994,
-        "positionValue": 151.18,
-        "unrealizedPnl": 66.186,
+        "positionValue": 151.19,
+        "unrealizedPnl": 66.196,
         "liquidationPx": 43.1536178947,
         "leverage": 2.0
       },
       "xyz:ANDURIL": {
         "szi": -200.0,
         "entryPx": 228.5,
-        "positionValue": 44334.0,
-        "unrealizedPnl": 1366.0,
+        "positionValue": 44208.0,
+        "unrealizedPnl": 1492.0,
         "liquidationPx": 415.4441832318,
         "leverage": 1.0
       },
       "io:OAI": {
         "szi": -124.122,
         "entryPx": 1371.444,
-        "positionValue": 186245.061,
-        "unrealizedPnl": -16018.6461,
-        "liquidationPx": 4069.5039719854,
+        "positionValue": 186294.7098,
+        "unrealizedPnl": -16068.2949,
+        "liquidationPx": 4069.8103010512,
         "leverage": 2.0
       }
     },
@@ -78,8 +78,8 @@
       "PURR": {
         "szi": 69112.0,
         "entryPx": 0.073161,
-        "positionValue": 4889.259328,
-        "unrealizedPnl": -167.054748,
+        "positionValue": 4904.463968,
+        "unrealizedPnl": -151.850108,
         "liquidationPx": 0.0,
         "leverage": 3.0
       }
@@ -100,17 +100,17 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 103852.067,
-        "unrealizedPnl": -1120.99469,
-        "liquidationPx": 632.4824565194,
+        "positionValue": 104005.763,
+        "unrealizedPnl": -1274.69069,
+        "liquidationPx": 632.4934318027,
         "leverage": 3.0
       },
       "xyz:SPCX": {
         "szi": -1800.0,
         "entryPx": 136.028,
-        "positionValue": 277848.0,
-        "unrealizedPnl": -32997.5189,
-        "liquidationPx": 671.536131806,
+        "positionValue": 277830.0,
+        "unrealizedPnl": -32979.5189,
+        "liquidationPx": 671.4486625377,
         "leverage": 3.0
       },
       "xyz:KRAKEN": {
@@ -124,16 +124,16 @@
       "xyz:PERP": {
         "szi": -57.8,
         "entryPx": 55.55417,
-        "positionValue": 2466.4416,
-        "unrealizedPnl": 744.59,
+        "positionValue": 2464.4186,
+        "unrealizedPnl": 746.613,
         "liquidationPx": 227.7875661372,
         "leverage": 3.0
       },
       "io:KRAK": {
         "szi": -111.1,
         "entryPx": 13.33971,
-        "positionValue": 1443.5223,
-        "unrealizedPnl": 38.5204,
+        "positionValue": 1443.189,
+        "unrealizedPnl": 38.8537,
         "liquidationPx": 99.585758751,
         "leverage": 3.0
       }
