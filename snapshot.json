@@ -4,16 +4,16 @@
       "xyz:NVDA": {
         "szi": -1004.651,
         "entryPx": 210.0,
-        "positionValue": 135869.00124,
-        "unrealizedPnl": 75108.51694,
-        "liquidationPx": 463.2252103797,
+        "positionValue": 135889.09426,
+        "unrealizedPnl": 75088.42392,
+        "liquidationPx": 463.3819046192,
         "leverage": 10.0
       },
       "xyz:CRWV": {
         "szi": -3000.0,
         "entryPx": 50.5418,
-        "positionValue": 153258.0,
-        "unrealizedPnl": -1632.36747,
+        "positionValue": 153234.0,
+        "unrealizedPnl": -1608.36747,
         "liquidationPx": 88.2040579232,
         "leverage": 2.0
       },
@@ -44,8 +44,8 @@
       "xyz:ANT": {
         "szi": 1.0,
         "entryPx": 84.994,
-        "positionValue": 142.18,
-        "unrealizedPnl": 57.186,
+        "positionValue": 142.06,
+        "unrealizedPnl": 57.066,
         "liquidationPx": 43.0254273684,
         "leverage": 2.0
       },
@@ -60,9 +60,9 @@
       "io:OAI": {
         "szi": -124.122,
         "entryPx": 1371.444,
-        "positionValue": 183191.6598,
-        "unrealizedPnl": -12965.2449,
-        "liquidationPx": 3987.8850774585,
+        "positionValue": 183067.5378,
+        "unrealizedPnl": -12841.1229,
+        "liquidationPx": 3987.655330661,
         "leverage": 2.0
       },
       "io:ANDURIL": {
@@ -95,17 +95,17 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 115629.023,
-        "unrealizedPnl": -12897.95069,
-        "liquidationPx": 622.5164813628,
+        "positionValue": 115387.272,
+        "unrealizedPnl": -12656.19969,
+        "liquidationPx": 622.4835555129,
         "leverage": 3.0
       },
       "xyz:SPCX": {
         "szi": -1800.0,
         "entryPx": 136.028,
-        "positionValue": 276300.0,
-        "unrealizedPnl": -31449.5189,
-        "liquidationPx": 654.9079965556,
+        "positionValue": 276390.0,
+        "unrealizedPnl": -31539.5189,
+        "liquidationPx": 655.0182442791,
         "leverage": 3.0
       },
       "xyz:KRAKEN": {
