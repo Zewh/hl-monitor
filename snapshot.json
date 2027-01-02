@@ -4,56 +4,56 @@
       "xyz:NVDA": {
         "szi": -1004.651,
         "entryPx": 210.0,
-        "positionValue": 133447.79233,
-        "unrealizedPnl": 77529.72585,
-        "liquidationPx": 458.3366286475,
+        "positionValue": 133518.1179,
+        "unrealizedPnl": 77459.40028,
+        "liquidationPx": 458.3147210111,
         "leverage": 10.0
       },
       "xyz:CRWV": {
         "szi": -3000.0,
         "entryPx": 50.5418,
-        "positionValue": 149574.0,
-        "unrealizedPnl": 2051.63253,
+        "positionValue": 149673.0,
+        "unrealizedPnl": 1952.63253,
         "liquidationPx": 88.1701176156,
         "leverage": 2.0
       },
       "xyz:SPCX": {
         "szi": -2000.0,
         "entryPx": 140.8769,
-        "positionValue": 302460.0,
-        "unrealizedPnl": -20706.1143,
+        "positionValue": 302440.0,
+        "unrealizedPnl": -20686.1143,
         "liquidationPx": 208.9962414571,
         "leverage": 3.0
       },
       "xyz:BE": {
         "szi": -300.0,
         "entryPx": 227.0533,
-        "positionValue": 59685.0,
-        "unrealizedPnl": 8431.0,
+        "positionValue": 59745.0,
+        "unrealizedPnl": 8371.0,
         "liquidationPx": 325.0068809238,
         "leverage": 2.0
       },
       "xyz:AAOI": {
         "szi": -2000.0,
         "entryPx": 44.12,
-        "positionValue": 56574.0,
-        "unrealizedPnl": 31666.0,
+        "positionValue": 56596.0,
+        "unrealizedPnl": 31644.0,
         "liquidationPx": 82.3017666057,
         "leverage": 2.0
       },
       "xyz:ANT": {
         "szi": 1.0,
         "entryPx": 84.994,
-        "positionValue": 140.85,
-        "unrealizedPnl": 55.856,
+        "positionValue": 140.79,
+        "unrealizedPnl": 55.796,
         "liquidationPx": 42.9937389474,
         "leverage": 2.0
       },
       "xyz:ANDURIL": {
         "szi": -200.0,
         "entryPx": 228.5,
-        "positionValue": 49942.0,
-        "unrealizedPnl": -4242.0,
+        "positionValue": 49974.0,
+        "unrealizedPnl": -4274.0,
         "liquidationPx": 415.4583881682,
         "leverage": 1.0
       },
@@ -68,16 +68,16 @@
       "io:OAI": {
         "szi": -104.122,
         "entryPx": 1371.444,
-        "positionValue": 152944.8058,
-        "unrealizedPnl": -10147.277809,
-        "liquidationPx": 4440.3445506824,
+        "positionValue": 152965.6302,
+        "unrealizedPnl": -10168.102209,
+        "liquidationPx": 4439.8880888337,
         "leverage": 2.0
       },
       "io:ANDURIL": {
         "szi": -100.0,
         "entryPx": 233.0,
-        "positionValue": 25018.0,
-        "unrealizedPnl": -1718.0,
+        "positionValue": 25017.0,
+        "unrealizedPnl": -1717.0,
         "liquidationPx": 430.1580115385,
         "leverage": 1.0
       }
@@ -103,32 +103,32 @@
       "HYPE": {
         "szi": -1601.0,
         "entryPx": 64.1668,
-        "positionValue": 110156.805,
-        "unrealizedPnl": -7425.73269,
-        "liquidationPx": 624.8885277315,
+        "positionValue": 110097.2478,
+        "unrealizedPnl": -7366.17549,
+        "liquidationPx": 624.9324288647,
         "leverage": 3.0
       },
       "xyz:SPCX": {
         "szi": -1800.0,
         "entryPx": 136.028,
-        "positionValue": 272232.0,
-        "unrealizedPnl": -27381.5189,
-        "liquidationPx": 657.936239942,
+        "positionValue": 272196.0,
+        "unrealizedPnl": -27345.5189,
+        "liquidationPx": 657.9628451778,
         "leverage": 3.0
       },
       "xyz:KRAKEN": {
         "szi": -598.3,
         "entryPx": 14.23603,
-        "positionValue": 11115.8157,
-        "unrealizedPnl": -2598.393,
+        "positionValue": 11069.1483,
+        "unrealizedPnl": -2551.7256,
         "liquidationPx": 46.5680940939,
         "leverage": 4.0
       },
       "io:KRAK": {
         "szi": -133.5,
         "entryPx": 13.33607,
-        "positionValue": 2037.6105,
-        "unrealizedPnl": -257.2446,
+        "positionValue": 2065.9125,
+        "unrealizedPnl": -285.5466,
         "liquidationPx": 85.6412797995,
         "leverage": 3.0
       }
